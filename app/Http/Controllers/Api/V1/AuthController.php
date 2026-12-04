@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\RegisterUserRequest;
 use App\Http\Requests\Api\LoginUserRequest;
+use App\Http\Resources\V1\UserResource;
 use App\Models\User;
 use App\Http\Traits\ApiResponse;
 use Illuminate\Support\Facades\Auth;
