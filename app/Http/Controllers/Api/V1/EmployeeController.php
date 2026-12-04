@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Http\Controllers\Controller;
 use App\Models\Employee;
 use App\Http\Resources\V1\EmployeeResource;
 use Illuminate\Http\Request;
 
-class EmployeeController extends Controller
+class EmployeeController extends APIController
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
+        if ($this->include(''))
         return EmployeeResource::collection(Employee::paginate());
     }
 
