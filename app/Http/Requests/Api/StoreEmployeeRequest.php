@@ -4,6 +4,7 @@ namespace App\Http\Requests\Api;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use App\Permissions\V1\Abilities;
 
 class StoreEmployeeRequest extends FormRequest
 {
@@ -22,8 +23,16 @@ class StoreEmployeeRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
+        $rules = [
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:employees,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ];
+
+        if ($this->user() && $this->user()->tokenCan(Abilities::CREATE_ANY_EMPLOYEE)) {
+            $rules['role'] = ['required', 'string', 'in:admin,manager,employee'];
+        }
+
+        return $rules;
     }
 }
