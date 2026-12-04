@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Models\Employee;
 use App\Http\Resources\V1\EmployeeResource;
+use App\Http\Filters\V1\EmployeeFilter;
 use Illuminate\Http\Request;
 
 class EmployeeController extends APIController
@@ -11,13 +12,9 @@ class EmployeeController extends APIController
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(EmployeeFilter $filter)
     {
-        if ($this->include('author')) {
-            return EmployeeResource::collection(Employee::with('author')->paginate());
-        }
-
-        return EmployeeResource::collection(Employee::paginate());
+        return EmployeeResource::collection(Employee::with('author')->filter($filter)->paginate());
     }
 
     /**
