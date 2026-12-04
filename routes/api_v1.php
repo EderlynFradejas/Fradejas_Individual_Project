@@ -3,6 +3,8 @@
 use App\Http\Controller\Api\V1\AuthController;
 use App\Http\Controller\Api\V1\EmployeeController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controller\Api\V1\AuthorsController;
+use App\Http\Controller\Api\V1\UserEmployeeController;
 
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
@@ -29,3 +31,5 @@ Route::prefix('v1')->group(function () {
 Route::apiResource('employees', EmployeeController::class)->only([
     'index', 'show', 'store', 'update', 'destroy'
 ]);
+
+Route::get('/users/{user}/employees', [UserEmployeeController::class, 'index']);
