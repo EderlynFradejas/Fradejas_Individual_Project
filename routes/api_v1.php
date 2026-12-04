@@ -29,6 +29,7 @@ Route::prefix('v1')->group(function () {
 });
 
 Route::put('/employees/{employee}', [EmployeeController::class, 'replace']);
+Route::patch('/employees/{employee}', [EmployeeController::class, 'update']);
 
 Route::apiResource('employees', EmployeeController::class)->only([
     'index', 'show', 'store', 'update', 'destroy'

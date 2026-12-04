@@ -7,6 +7,7 @@ use App\Http\Resources\V1\EmployeeResource;
 use App\Http\Filters\V1\EmployeeFilter;
 use App\Http\Requests\Api\V1\StoreEmployeeRequest;
 use App\Http\Requests\Api\V1\ReplaceEmployeeRequest;
+use App\Http\Requests\Api\V1\UpdateEmployeeRequest;
 use Illuminate\Http\Request;
 
 class EmployeeController extends APIController
@@ -44,9 +45,11 @@ class EmployeeController extends APIController
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateEmployeeRequest $request, Employee $employee)
     {
-        //
+      $employee->update($request->validated());
+
+      return new EmployeeResource($employee);
     }
 
     /**
@@ -61,8 +64,10 @@ class EmployeeController extends APIController
 
     public function replace(ReplaceEmployeeRequest $request, Employee $employee)
     {
-        $employee->update($request->validated());
+        $employee->replace($request->validated());
 
         return new EmployeeResource($employee);
     }
+
+
 }
