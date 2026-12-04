@@ -4,6 +4,16 @@ namespace App\Http\Filters\V1;
 
 class EmployeeFilter extends QueryFilter
 {
+    protected array $sortable = [
+        'name',
+        'email',
+        'phone',
+        'position',
+        'department',
+        'status',
+        'created_at',
+        'updated_at',
+    ];
     /**
      * ?createdAt=2026-08-19
      * ?createdAt=2026-08-01,2026-08-31
@@ -18,7 +28,6 @@ class EmployeeFilter extends QueryFilter
 
         return $this->builder->whereDate('created_at', $value);
     }
-
     /**
      * ?updatedAt=2026-08-19
      * ?updatedAt=2026-08-01,2026-08-31
