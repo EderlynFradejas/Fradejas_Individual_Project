@@ -3,28 +3,34 @@
 namespace App\Traits;
 
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 
-trait ApiResponses
+trait ApiResponse
 {
-    protected function ok($message, $data = [])
-    {
-        return $this->success($message, $data, 200);
-    }
-
-    protected function success($message, $data = [], $statusCode = 200)
+    protected function ok(string $message, $data = null)
     {
         return response()->json([
-            'data'    => $data,
+            'success' => true,
             'message' => $message,
-            'status'  => $statusCode,
+            'data' => $data,
+        ], 200);
+    }
+
+    protected function error(string $message, $data = null, int $statusCode = 400)
+    {
+        return response()->json([
+            'success' => false,
+            'message' => $message,
+            'data' => $data,
         ], $statusCode);
     }
 
-    protected function error($message, $statusCode)
+    protected function formatToken($token)
     {
-        return response()->json([
-            'message' => $message,
-            'status'  => $statusCode,
-        ], $statusCode);
+        return [
+            'access_token' => $token,
+            'token_type' => 'bearer',
+            'expires_in' => Auth::guard('api')->factory()->getTTL() * 60,
+        ];
     }
 }
