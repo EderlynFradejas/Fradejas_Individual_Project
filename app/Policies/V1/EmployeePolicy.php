@@ -4,10 +4,17 @@ namespace App\Policies\V1;
 
 use App\Models\Employee;
 use App\Models\User;
+use App\Permissions\V1\Abilities;
 use Illuminate\Auth\Access\Response;
 
 class EmployeePolicy
 {
+    public function store(User $user): bool
+    {
+        return $user->tokenCan(Abilities::CREATE_EMPLOYEE)
+            || $user->tokenCan(Abilities::CREATE_ANY_EMPLOYEE);
+    }
+
     /**
      * Determine whether the user can view any models.
      */
@@ -38,6 +45,15 @@ class EmployeePolicy
     public function update(User $user, Employee $employee): bool
     {
         return $user->id === $employee->user_id;
+
+        if ($user->tokenCan(Abilities::UPDATE_ANY_EMPLOYEE)) {
+            return true;
+        }
+        if ($user->tokenCan(Abilities::UPDATE_OWN_EMPLOYEE) && $user->id === $employee->user_id) {
+            return true;
+        }
+
+        return false;
     }
 
     /**
@@ -45,6 +61,14 @@ class EmployeePolicy
      */
     public function delete(User $user, Employee $employee): bool
     {
+        if ($user->tokenCan(Abilities::DELETE_EMPLOYEE) || $user->tokenCan(Abilities::DELETE_ANY_EMPLOYEE)) {
+            return true;
+        }
+
+        if ($user->tokenCan(Abilities::DELETE_OWN_EMPLOYEE) && $user->id === $employee->user_id) {
+            return true;
+        }
+
         return false;
     }
 

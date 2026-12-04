@@ -25,9 +25,12 @@ class EmployeeController extends APIController
      */
     public function store(StoreEmployeeRequest $request)
     {
-        $employee = Employee::create($request->validated());
+       if ($this->isAbleTo('create', Employee::class)) {
+           $employee = Employee::create($request->validated());
+           return new EmployeeResource($employee);
+       }
 
-        return new EmployeeResource($employee);
+       return $this->notAuthorized('You are not authorized to create an employee');
     }
 
     /**
@@ -60,16 +63,22 @@ class EmployeeController extends APIController
      */
     public function destroy(Employee $employee)
     {
-        $employee->delete();
+       if ($this->isAbleTo('delete', $employee)) {
+           $employee->delete();
+           return $this->ok('Employee successfully deleted');
+       }
 
-        return $this->ok('Employee successfully deleted');
+       return $this->notAuthorized('You are not authorized to delete this employee');
     }
 
     public function replace(ReplaceEmployeeRequest $request, Employee $employee)
     {
-        $employee->replace($request->validated());
+        if ($this->isAbleTo('update', $employee)) {
+            $employee->replace($request->validated());
+            return new EmployeeResource($employee);
+        }
 
-        return new EmployeeResource($employee);
+        return $this->notAuthorized('You are not authorized to update this employee');
     }
 
 

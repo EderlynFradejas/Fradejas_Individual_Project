@@ -25,5 +25,12 @@ class DatabaseSeeder extends Seeder
         );
 
         Employee::factory(10)->create();
+
+        User::create([
+            'name' => 'Manager User',
+            'email' => 'manager@example.com',
+            'password' => bcrypt('password'),
+            'is_manager' => true,
+        ]);
     }
-}
+};

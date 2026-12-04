@@ -10,6 +10,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 use App\Http\Filters\V1\QueryFilter;
 use Illuminate\Database\Eloquent\Builder;
+use App\Permissions\V1\Abilities;
+
+#[Fillable(['name', 'email', 'password'])]
 
 class User extends Authenticatable implements JWTSubject
 {
@@ -22,6 +25,8 @@ class User extends Authenticatable implements JWTSubject
      *
      * @return mixed
      */
+
+
     public function getJWTIdentifier()
     {
         return $this->getKey();
@@ -36,11 +41,24 @@ class User extends Authenticatable implements JWTSubject
     public function getJWTCustomClaims(): array
     {
         return [];
+        return [
+            'is_manager' => $this->is_manager,
+        ];
     }
 
     public function scopeFilter(Builder $query, array $filters): Builder
     {
         return (new QueryFilter(request()))->apply($query);
+    }
+
+    public function tokenCan(string $ability): bool
+    {
+        try {
+            return in_array($ability, Abilities::all()) && $this->is_manager;
+        } catch (\Exception $e) {
+            return false;
+        }
+        return in_array($ability, Abilities::all()) ?? $this->is_manager;
     }
 
     /**
