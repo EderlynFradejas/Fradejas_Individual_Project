@@ -51,8 +51,10 @@ class EmployeeController extends APIController
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Employee $employee)
     {
-        //
+        $employee->delete();
+
+        return $this->ok('Employee successfully deleted');
     }
 }
