@@ -33,4 +33,8 @@ trait ApiResponse
             'expires_in' => Auth::guard('api')->factory()->getTTL() * 60,
         ];
     }
+    public function notAuthorized(string $message = 'Unauthorized', $data = null)
+    {
+        return $this->error($message, $data, 401);
+    }
 }

@@ -47,9 +47,12 @@ class EmployeeController extends APIController
      */
     public function update(UpdateEmployeeRequest $request, Employee $employee)
     {
-      $employee->update($request->validated());
+      if ($this->isAbleTo('update', $employee)) {
+          $employee->update($request->validated());
+          return new EmployeeResource($employee);
+      }
 
-      return new EmployeeResource($employee);
+      return $this->notAuthorized('You are not authorized to update this employee');
     }
 
     /**
