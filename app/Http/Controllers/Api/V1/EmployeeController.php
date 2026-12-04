@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Models\Employee;
 use App\Http\Resources\V1\EmployeeResource;
 use App\Http\Filters\V1\EmployeeFilter;
+use App\Http\Requests\Api\V1\StoreEmployeeRequest;
 use Illuminate\Http\Request;
 
 class EmployeeController extends APIController
@@ -20,9 +21,11 @@ class EmployeeController extends APIController
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreEmployeeRequest $request)
     {
-        //
+        $employee = Employee::create($request->validated());
+
+        return new EmployeeResource($employee);
     }
 
     /**
