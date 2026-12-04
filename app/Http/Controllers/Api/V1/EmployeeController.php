@@ -6,6 +6,7 @@ use App\Models\Employee;
 use App\Http\Resources\V1\EmployeeResource;
 use App\Http\Filters\V1\EmployeeFilter;
 use App\Http\Requests\Api\V1\StoreEmployeeRequest;
+use App\Http\Requests\Api\V1\ReplaceEmployeeRequest;
 use Illuminate\Http\Request;
 
 class EmployeeController extends APIController
@@ -56,5 +57,12 @@ class EmployeeController extends APIController
         $employee->delete();
 
         return $this->ok('Employee successfully deleted');
+    }
+
+    public function replace(ReplaceEmployeeRequest $request, Employee $employee)
+    {
+        $employee->update($request->validated());
+
+        return new EmployeeResource($employee);
     }
 }

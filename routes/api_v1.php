@@ -28,6 +28,8 @@ Route::prefix('v1')->group(function () {
     Route::delete('/employees/{id}', [EmployeeController::class, 'destroy']);
 });
 
+Route::put('/employees/{employee}', [EmployeeController::class, 'replace']);
+
 Route::apiResource('employees', EmployeeController::class)->only([
     'index', 'show', 'store', 'update', 'destroy'
 ]);
