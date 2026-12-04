@@ -2,18 +2,21 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Http\Controllers\Controller;
 use App\Http\Resources\V1\UserResource;
 use Illuminate\Http\Request;
 
-class AuthorsController extends Controller
+class AuthorsController extends APIController
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        return UserResource::collection(User::has('emplyee')->paginate());
+        if ($this->include('employee')) {
+            return UserResource::collection(User::has('employee')->with('employee')->paginate());
+        }
+
+        return UserResource::collection(User::has('employee')->paginate());
     }
 
     /**
@@ -29,7 +32,11 @@ class AuthorsController extends Controller
      */
     public function show(User $author)
     {
-        return new UserResource($author);
+        if ($this->include('employee')) {
+            return new UserResource(User::with('employee')->findOrFail($author->id));
+        }
+
+        return new UserResource(User::findOrFail($author->id));
     }
 
     /**

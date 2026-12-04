@@ -13,7 +13,10 @@ class EmployeeController extends APIController
      */
     public function index()
     {
-        if ($this->include(''))
+        if ($this->include('author')) {
+            return EmployeeResource::collection(Employee::with('author')->paginate());
+        }
+
         return EmployeeResource::collection(Employee::paginate());
     }
 
@@ -28,9 +31,13 @@ class EmployeeController extends APIController
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Employee $employee)
     {
-        return new EmployeeResource(Employee::findOrFail($id));
+        if ($this->include('author')) {
+            return new EmployeeResource(Employee::with('author')->findOrFail($employee->id));
+        }
+
+        return new EmployeeResource(Employee::findOrFail($employee->id));
     }
 
     /**

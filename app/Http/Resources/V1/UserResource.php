@@ -4,6 +4,7 @@ namespace App\Http\Resources\V1;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\V1\EmployeeResource;
 
 class UserResource extends JsonResource
 {
@@ -20,13 +21,16 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-        ];
-    }
 
-    public function links(): array
-    {
-        return [
-            'self' => route('users.show', $this->id),
+            'includes' => [
+                'employees' => EmployeeResource::collection(
+                    $this->whenLoaded('employees')
+                ),
+            ],
+
+            'links' => [
+                'self' => route('users.show', $this->id),
+            ],
         ];
     }
 }
