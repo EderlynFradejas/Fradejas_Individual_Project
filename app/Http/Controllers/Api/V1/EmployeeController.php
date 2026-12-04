@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\Employee;
+use App\Http\Resources\V1\EmployeeResource;
 use Illuminate\Http\Request;
 
 class EmployeeController extends Controller
@@ -12,7 +14,7 @@ class EmployeeController extends Controller
      */
     public function index()
     {
-        return Employee::all();
+        return EmployeeResource::collection(Employee::paginate());
     }
 
     /**
@@ -28,7 +30,7 @@ class EmployeeController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return new EmployeeResource(Employee::findOrFail($id));
     }
 
     /**
